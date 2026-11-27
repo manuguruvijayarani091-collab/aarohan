@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tribal Turmeric Cultivation Management System</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #f4f7f2;
+    background-image: linear-gradient"m.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: #1f2d1f;
+}
+
+/* Layout: Sidebar + Main Content */
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 255px;
+    background: #1b3b1e;
+    color: #ffffff;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    padding: 24px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    z-index: 1000;
+    transition: transform 0.3s ease;
+    box-shadow: 2px 0 12px rgba(0, 0, 0, 0.15);
+}
+
+.sidebar-brand {
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffd54f;
+    padding-bottom: 16px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    letter-spacing: 0.4px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sidebar-nav a {
+    color: #e8f0e8;
+    text-decoration: none;
+    padding: 11px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background 0.2s, color 0.2s;
+}
+
+.sidebar-nav a:hover {
+    background: #2e5d32;
+    color: #ffd54f;
+}
+
+.farmer-status-box {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 213, 79, 0.35);
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.farmer-status-box strong {
+    color: #ffd54f;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.logout-btn {
+    margin-top: 8px;
+    width: 100%;
+    padding: 7px 10px;
+    border: none;
+    border-radius: 6px;
+    background: #e99b18;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: none;
+}
+
+.logout-btn:hover {
+    background: #cf850c;
+}
+
+.main-wrapper {
+    margin-left: 255px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+header {
+    background: #ffffff;
+    border-bottom: 1px solid #dce5dc;
+    padding: 16px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.menu-toggle {
+    display: none;
+    background: #28552b;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.header-badge {
+    font-size: 13px;
+    font-weight: 600;
+    color: #28552b;
+    background: #eaf4ea;
+    padding: 6px 12px;
+    border-radius: 999px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-action {
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 6px;
+    transition: 0.2s;
+}
+
+.header-action.secondary {
+    color: #28552b;
+    border: 1px solid #28552b;
+}
+
+.header-action.secondary:hover {
+    background: #28552b;
+    color: #fff;
+}
+
+.header-action.primary {
+    background: #e99b18;
+    color: #fff;
+}
+
+.header-action.primary:hover {
+    background: #cf850c;
+}
+
+/* Hero Landing Section - Right Aligned Heading */
+.hero {
+    min-height: 480px;
+    background:
+        linear-gradient(90deg, rgba(16, 36, 18, 0.35) 0%, rgba(16, 36, 18, 0.82) 55%, rgba(16, 36, 18, 0.92) 100%),
+        url("https://loremflickr.com/1400/800/turmeric,agriculture") center/cover no-repeat;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 48px 40px;
+}
+
+.hero-content {
+    max-width: 640px;
+    text-align: right;
+    color: #ffffff;
+}
+
+.hero-tag {
+    display: inline-block;
+    background: rgba(255, 213, 79, 0.2);
+    border: 1px solid #ffd54f;
+    color: #ffd54f;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+}
+
+.hero h1 {
+    font-size: 40px;
+    line-height: 1.2;
+    margin-bottom: 18px;
+    color: #ffdf63;
+}
+
+.hero p {
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 24px;
+    color: #f1f5f1;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    background: #e99b18;
+    color: #ffffff;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 6px;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.btn:hover {
+    background: #cf850c;
+    transform: translateY(-1px);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1.5px solid #ffd54f;
+    color: #ffd54f;
+}
+
+.btn-outline:hover {
+    background: #ffd54f;
+    color: #1b3b1e;
+}
+
+/* Sections */
+section {
+    padding: 60px 6%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 30px;
+    color: #28552b;
+    margin-bottom: 12px;
+}
+
+.section-description {
+    text-align: center;
+    color: #556255;
+    max-width: 720px;
+    margin: 0 auto 36px;
+    line-height: 1.7;
+}
+
+.about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: center;
+    background: #ffffff;
+    padding: 28px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+}
+
+.about img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.about h2 {
+    color: #28552b;
+    margin-bottom: 12px;
+}
+
+.about p {
+    line-height: 1.8;
+    color: #3a473a;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.25s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 18px;
+}
+
+.card h3 {
+    color: #28552b;
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+.card p {
+    line-height: 1.65;
+    color: #4f5d4f;
+    font-size: 14px;
+}
+
+.info-box {
+    background: #f0f6e9;
+    padding: 22px 26px;
+    border-left: 5px solid #39813d;
+    border-radius: 8px;
+    line-height: 1.9;
+    margin-top: 26px;
+}
+
+.info-box h3 {
+    color: #28552b;
+    margin-bottom: 8px;
+}
+
+.info-box ul {
+    padding-left: 20px;
+}
+
+/* Price & Profit Calculators */
+.price-section {
+    background: #f8f0d9;
+}
+
+.calc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.price-box {
+    background: #ffffff;
+    padding: 26px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.price-box h3 {
+    color: #28552b;
+    margin-bottom: 16px;
+    font-size: 19px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #2b3a2b;
+}
+
+input, select {
+    width: 100%;
+    padding: 11px 12px;
+    margin: 8px 0 16px;
+    border: 1px solid #c8d2c8;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #28552b;
+}
+
+.result {
+    background: #e8f5e9;
+    padding: 16px;
+    margin-top: 18px;
+    border-radius: 8px;
+    line-height: 1.8;
+    font-weight: 600;
+    color: #1b3b1e;
+    font-size: 14px;
+}
+
+/* Registration & Login Auth Section */
+.auth-section {
+    background: #eef4ee;
+}
+
+.auth-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.auth-card {
+    background: #ffffff;
+    padding: 28px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.auth-card h3 {
+    color: #28552b;
+    margin-bottom: 8px;
+    font-size: 20px;
+}
+
+.auth-sub {
+    font-size: 13px;
+    color: #607060;
+    margin-bottom: 18px;
+}
+
+.auth-message {
+    margin-top: 14px;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    display: none;
+}
+
+.auth-message.success {
+    display: block;
+    background: #e8f5e9;
+    color: #1b5e20;
+    border: 1px solid #a5d6a7;
+}
+
+.auth-message.error {
+    display: block;
+    background: #ffebee;
+    color: #b71c1c;
+    border: 1px solid #ef9a9a;
+}
+
+.marketing-steps {
+    padding-left: 20px;
+    line-height: 1.9;
+    color: #3a473a;
+}
+
+footer {
+    background: #1b3b1e;
+    color: #ffffff;
+    text-align: center;
+    padding: 28px 20px;
+    line-height: 1.8;
+}
+
+footer p {
+    font-size: 14px;
+    color: #dce8dc;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .sidebar {
+        transform: translateX(-100%);
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .main-wrapper {
+        margin-left: 0;
+    }
+
+    .menu-toggle {
+        display: inline-block;
+    }
+
+    .hero {
+        justify-content: center;
+        text-align: center;
+        padding: 36px 20px;
+    }
+
+    .hero-content {
+        text-align: center;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .about, .auth-container {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="app-layout">
+    <!-- Sidebar Dashboard -->
+    <aside class="sidebar" id="sidebar">
+        <div>
+            <div class="sidebar-brand">Turmeric Dashboard</div>
+            <nav class="sidebar-nav" aria-label="Sidebar Navigation">
+                <a href="#home" onclick="closeSidebarOnMobile()">Home</a>
+                <a href="#about" onclick="closeSidebarOnMobile()">About</a>
+                <a href="#cultivation" onclick="closeSidebarOnMobile()">Cultivation</a>
+                <a href="#harvest" onclick="closeSidebarOnMobile()">Harvest</a>
+                <a href="#marketing" onclick="closeSidebarOnMobile()">Marketing</a>
+                <a href="#price" onclick="closeSidebarOnMobile()">Price</a>
+                <a href="#registration" onclick="closeSidebarOnMobile()">Registration Form</a>
+            </nav>
+        </div>
+
+        <div class="farmer-status-box">
+            <strong id="sidebarFarmerName">Guest Farmer</strong>
+            <span id="sidebarFarmerMeta">Not logged in</span>
+            <button type="button" class="logout-btn" id="logoutBtn" onclick="logoutFarmer()">Logout</button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+        <!-- Professional Top Header -->
+        <header>
+            <div class="header-left">
+                <button type="button" class="menu-toggle" onclick="toggleSidebar()" aria-label="Toggle Menu">&#9776;</button>
+                <span class="header-badge">Tribal Agriculture Portal</span>
+            </div>
+            <div class="header-right">
+                <a href="#registration" class="header-action secondary">Farmer Login</a>
+                <a href="#registration" class="header-action primary">Register</a>
+            </div>
+        </header>
+
+        <!-- Hero Section with Right-Aligned Heading -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <span class="hero-tag">Landing Overview</span>
+                <h1>Tribal Turmeric Cultivation Management System</h1>
+                <p>
+                    Empowering tribal farmers with practical guidance on land preparation,
+                    seed selection, crop care, harvesting, curing, market pricing, and
+                    direct farmer registration.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#registration" class="btn">Farmer Registration &amp; Login</a>
+                    <a href="#price" class="btn btn-outline">Calculate Price</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about">
+            <h2 class="section-title">About Turmeric Cultivation</h2>
+            <p class="section-description">
+                Supporting sustainable livelihoods and transparent market access for tribal turmeric growers.
+            </p>
+            <div class="about">
+                <img src="VIJJU.JPG" alt="Turmeric farming field">
+                <div>
+                    <h2>About Our Project</h2>
+                    <p>
+                        Turmeric is an important agricultural crop widely cultivated in India.
+                        Our Tribal Turmeric Cultivation Management System provides clear information
+                        on cultivation, planting, irrigation, harvesting, processing, and marketing.
+                    </p>
+                    <br>
+                    <p>
+                        This platform helps tribal farmers strengthen farming practices, estimate
+                        returns accurately, and connect with reliable market opportunities.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+                <section id="cultivation">
+            <h2 class="section-title">Turmeric Cultivation &amp; Processing</h2>
+            <p class="section-description">
+                Core field practices and post-harvest processing stages for quality rhizome production.
+            </p>
+            <div class="cards">
+                <div class="card">
+                    <img src="tv.jpg" alt="Land preparation">
+                    <div class="card-content">
+                        <h3>1. Land Preparation</h3>
+                        <p>
+                            Choose fertile, well-drained soil. Prepare beds or ridges by ploughing
+                            and avoid waterlogging around roots.
+                        </p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="mp.jpg" alt="Seed selection and planting">
+                    <div class="card-content">
+                        <h3>2. Seed Selection &amp; Planting</h3>
+                        <p>
+                            Select healthy, disease-free seed rhizomes and plant at proper spacing
+                            and depth suited to your local variety.
+                        </p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="rv.jpg" alt="Crop management">
+                    <div class="card-content">
+                        <h3>3. Crop Management</h3>
+                        <p>
+                            Maintain balanced soil moisture, control weeds, apply recommended
+                            nutrients, and inspect regularly for pests or disease.
+                        </p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="G.jpg" alt="Cleaning and processing">
+                    <div class="card-content">
+                        <h3>4. Cleaning, Boiling &amp; Drying</h3>
+                        <p>
+                            Clean rhizomes, cure/boil as recommended, dry to safe moisture levels,
+                            and store in dry, ventilated spaces.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h3>Important Cultivation Tips</h3>
+                <ul>
+                    <li>Use healthy, disease-free seed rhizomes.</li>
+                    <li>Ensure proper drainage to prevent rhizome rot.</li>
+                    <li>Maintain timely irrigation without over-watering.</li>
+                    <li>Follow local agricultural advisory recommendations.</li>
+                </ul>
+            </div>
+        </section>
+
+               <section id="harvest">
+            <h2 class="section-title">Turmeric Harvesting</h2>
+            <p class="section-description">
+                Proper harvest timing and careful lifting preserve rhizome quality and market value.
+            </p>
+            <div class="about">
+                <img src="sv.jpg" alt="Harvesting turmeric rhizomes">
+                <div>
+                    <h2>Harvesting Method</h2>
+                    <p>
+                        Turmeric is typically harvested around 7 to 9 months after planting,
+                        depending on variety and climate. When leaves turn yellow and dry, the
+                        rhizomes are ready for harvest.
+                    </p>
+                    <br>
+                    <p>
+                        Loosen the soil carefully and lift the rhizomes without bruising them.
+                        Clean off excess soil and sort mother and finger rhizomes as needed.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+                <section id="marketing">
+            <h2 class="section-title">Turmeric Marketing</h2>
+            <p class="section-description">
+                Steps to improve bargaining power and sell harvested turmeric at fair prices.
+            </p>
+            <div class="about">
+                <img src="ap.jpg" alt="Turmeric market trade">
+                <div>
+                    <h2>How to Sell Turmeric</h2>
+                    <ol class="marketing-steps">
+                        <li>Clean, sort, and grade dried rhizomes by quality.</li>
+                        <li>Check dryness and moisture level before transport.</li>
+                        <li>Compare rates across nearby markets and mandis.</li>
+                        <li>Connect with trusted traders, wholesalers, or cooperatives.</li>
+                        <li>Factor in transport costs when selecting a buyer.</li>
+                        <li>Keep written receipts and payment records for every sale.</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- Price & Profit Calculators Section -->
+        <section class="price-section" id="price">
+            <h2 class="section-title">Turmeric Price &amp; Profit Calculator</h2>
+            <p class="section-description">
+                Estimate gross sales value from quantity and rate, and calculate net farmer profit.
+            </p>
+            <div class="calc-grid">
+                <div class="price-box">
+                    <h3>Market Price Calculator</h3>
+                    <label for="quantity">Turmeric Quantity (Kg)</label>
+                    <input type="number" id="quantity" placeholder="Enter quantity in KG" min="0" step="any">
+
+                    <label for="ratePerKg">Market Price per Kg (₹)</label>
+                    <input type="number" id="ratePerKg" placeholder="Enter price per KG" min="0" step="any">
+
+                    <button type="button" class="btn" onclick="calculatePrice()">Calculate Total Income</button>
+
+                    <div class="result" id="result">
+                        Your estimated sales income will appear here.
+                    </div>
+                </div>
+
+                <div class="price-box">
+                    <h3>Farmer Profit Calculator</h3>
+                    <label for="cost">Total Cultivation Cost (₹)</label>
+                    <input type="number" id="cost" placeholder="Enter total cultivation cost" min="0" step="any">
+
+                    <label for="income">Total Sales Income (₹)</label>
+                    <input type="number" id="income" placeholder="Enter total sales income" min="0" step="any">
+
+                    <button type="button" class="btn" onclick="calculateProfit()">Calculate Net Profit</button>
+
+                    <div class="result" id="profitResult">
+                        Your net profit or loss will appear here.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Farmer Registration & Login Section -->
+        <section class="auth-section" id="registration">
+            <h2 class="section-title">Farmer Registration &amp; Login</h2>
+            <p class="section-description">
+                Register your farmer profile or log in with your registered mobile/email and password.
+            </p>
+            <div class="auth-container">
+                <!-- Registration Form -->
+                <div class="auth-card">
+                    <h3>Farmer Registration Form</h3>
+                    <p class="auth-sub">Create a new account with your farming details.</p>
+                    <form id="registerForm" onsubmit="handleRegister(event)">
+                        <label for="regName">Full Name</label>
+                        <input type="text" id="regName" placeholder="Enter farmer full name" required>
+
+                        <label for="regVillage">Village / Block</label>
+                        <input type="text" id="regVillage" placeholder="Enter village or tribal block" required>
+
+                        <label for="regLandArea">Turmeric Cultivation Area (Acres)</label>
+                        <input type="number" id="regLandArea" placeholder="e.g., 1.5" min="0.1" step="0.1" required>
+
+                        <label for="regMobile">Mobile Number (10 digits)</label>
+                        <input type="tel" id="regMobile" placeholder="10-digit mobile number" pattern="[0-9]{10}" required>
+
+                        <label for="regEmail">Email Address</label>
+                        <input type="email" id="regEmail" placeholder="Enter email address" required>
+
+                        <label for="regPassword">Create Password</label>
+                        <input type="password" id="regPassword" placeholder="Minimum 6 characters" minlength="6" required>
+
+                        <button type="submit" class="btn">Register Farmer</button>
+                    </form>
+                    <div id="registerMessage" class="auth-message"></div>
+                </div>
+
+                                <div class="auth-card">
+                    <h3>Farmer Login</h3>
+                    <p class="auth-sub">Sign in using your registered email or 10-digit mobile number.</p>
+                    <form id="loginForm" onsubmit="handleLogin(event)">
+                        <label for="loginIdentifier">Email or Mobile Number</label>
+                        <input type="text" id="loginIdentifier" placeholder="Enter email or 10-digit mobile" required>
+
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" placeholder="Enter your password" required>
+
+                        <button type="submit" class="btn">Login to Account</button>
+                    </form>
+                    <div id="loginMessage" class="auth-message"></div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <h2>Tribal Turmeric Cultivation Management System</h2>
+            <p>Supporting Tribal Farmers Through Practical Agriculture Knowledge</p>
+            <p>&copy; 2026 Tribal Turmeric Project</p>
+        </footer>
+    </div>
+</div>
+
+<script>
+const STORAGE_KEY = "tribal_turmeric_farmers_v1";
+const SESSION_KEY = "tribal_turmeric_logged_in_v1";
+
+function toggleSidebar() {
+    document.getElementById("sidebar").classList.toggle("open");
+}
+
+function closeSidebarOnMobile() {
+    if (window.innerWidth <= 900) {
+        document.getElementById("sidebar").classList.remove("open");
+    }
+}
+
+function getFarmers() {
+    try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    } catch {
+        return [];
+    }
+}
+
+function saveFarmers(farmers) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(farmers));
+}
+
+function setMessage(elementId, text, type) {
+    const el = document.getElementById(elementId);
+    el.textContent = text;
+    el.className = "auth-message " + type;
+}
+
+function updateFarmerUI() {
+    const nameEl = document.getElementById("sidebarFarmerName");
+    const metaEl = document.getElementById("sidebarFarmerMeta");
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    let activeFarmer = null;
+    try {
+        activeFarmer = JSON.parse(localStorage.getItem(SESSION_KEY));
+    } catch {
+        activeFarmer = null;
+    }
+
+    if (activeFarmer) {
+        nameEl.textContent = activeFarmer.name;
+        metaEl.textContent = `${activeFarmer.village} | ${activeFarmer.landArea} acres`;
+        logoutBtn.style.display = "block";
+    } else {
+        nameEl.textContent = "Guest Farmer";
+        metaEl.textContent = "Not logged in";
+        logoutBtn.style.display = "none";
+    }
+}
+
+function handleRegister(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("regName").value.trim();
+    const village = document.getElementById("regVillage").value.trim();
+    const landArea = document.getElementById("regLandArea").value.trim();
+    const mobile = document.getElementById("regMobile").value.trim();
+    const email = document.getElementById("regEmail").value.trim().toLowerCase();
+    const password = document.getElementById("regPassword").value;
+
+    const farmers = getFarmers();
+    const exists = farmers.some(
+        (f) => f.mobile === mobile || f.email.toLowerCase() === email
+    );
+
+    if (exists) {
+        setMessage(
+            "registerMessage",
+            "An account with this mobile number or email already exists. Please log in.",
+            "error"
+        );
+        return;
+    }
+
+    const newFarmer = { name, village, landArea, mobile, email, password };
+    farmers.push(newFarmer);
+    saveFarmers(farmers);
+    localStorage.setItem(SESSION_KEY, JSON.stringify(newFarmer));
+
+    document.getElementById("registerForm").reset();
+    updateFarmerUI();
+    setMessage(
+        "registerMessage",
+        `Registration successful! Welcome, ${name}. You are now logged in.`,
+        "success"
+    );
+}
+
+function handleLogin(event) {
+    event.preventDefault();
+
+    const identifier = document.getElementById("loginIdentifier").value.trim().toLowerCase();
+    const password = document.getElementById("loginPassword").value;
+
+    const farmers = getFarmers();
+    const matched = farmers.find(
+        (f) =>
+            (f.email.toLowerCase() === identifier || f.mobile === identifier) &&
+            f.password === password
+    );
+
+    if (!matched) {
+        setMessage(
+            "loginMessage",
+            "Invalid credentials. Check your email/mobile and password or register first.",
+            "error"
+        );
+        return;
+    }
+
+    localStorage.setItem(SESSION_KEY, JSON.stringify(matched));
+    document.getElementById("loginForm").reset();
+    updateFarmerUI();
+    setMessage(
+        "loginMessage",
+        `Logged in as ${matched.name} (${matched.village}).`,
+        "success"
+    );
+}
+
+function logoutFarmer() {
+    localStorage.removeItem(SESSION_KEY);
+    updateFarmerUI();
+    setMessage("loginMessage", "You have been logged out.", "success");
+}
+
+function calculatePrice() {
+    const quantity = Number(document.getElementById("quantity").value);
+    const ratePerKg = Number(document.getElementById("ratePerKg").value);
+    const result = document.getElementById("result");
+
+    if (quantity <= 0 || ratePerKg <= 0 || Number.isNaN(quantity) || Number.isNaN(ratePerKg)) {
+        result.innerHTML = "Please enter a valid quantity and price per Kg greater than zero.";
+        return;
+    }
+
+    const total = quantity * ratePerKg;
+    result.innerHTML =
+        "Total Quantity: " + quantity + " KG<br>" +
+        "Price Per KG: ₹" + ratePerKg.toFixed(2) + "<br>" +
+        "Total Estimated Income: ₹" + total.toLocaleString("en-IN", { maximumFractionDigits: 2 });
+}
+
+function calculateProfit() {
+    const costInput = document.getElementById("cost").value;
+    const incomeInput = document.getElementById("income").value;
+    const result = document.getElementById("profitResult");
+
+    const cost = Number(costInput);
+    const income = Number(incomeInput);
+
+    if (costInput === "" || incomeInput === "" || cost < 0 || income < 0 || Number.isNaN(cost) || Number.isNaN(income)) {
+        result.innerHTML = "Please enter valid non-negative amounts for cost and income.";
+        return;
+    }
+
+    const net = income - cost;
+    const statusLabel = net >= 0 ? "Net Profit" : "Net Loss";
+
+    result.innerHTML =
+        "Total Cost: ₹" + cost.toLocaleString("en-IN", { maximumFractionDigits: 2 }) + "<br>" +
+        "Total Income: ₹" + income.toLocaleString("en-IN", { maximumFractionDigits: 2 }) + "<br>" +
+        statusLabel + ": ₹" + Math.abs(net).toLocaleString("en-IN", { maximumFractionDigits: 2 });
+}
+
+updateFarmerUI();
+</script>
+</body>
+</html>
